@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyBuddy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div><h1>StudyBuddy</h1><p>Belajar lebih fokus, lebih teratur</p></div>
+  <div class="right">
+    <div class="pill" id="conn"><i></i><span id="connText">Menunggu data</span></div>
+    <div class="clock" id="clock"></div>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="card timer" id="timer" data-phase="idle">
+    <h2>Timer Pomodoro <span class="chip" id="chipFase">Siap</span></h2>
+    <div class="ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="9"/>
+        <circle class="fill" id="ringFill" cx="60" cy="60" r="52" fill="none" stroke-width="9" stroke-linecap="round"
+                stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+      </svg>
+      <div class="center"><b id="sisa">--:--</b><span>Menit</span></div>
+    </div>
+    <div class="btns">
+      <button id="btnToggle">Mulai</button>
+      <button id="btnReset" class="ghost">Reset</button>
+    </div>
+    <div class="setting">
+      <h3>Pengaturan timer</h3>
+      <div class="form">
+        <label>Belajar (menit)<input id="inBelajar" type="number" inputmode="decimal" min="0.5" max="120" step="0.5" value="25"></label>
+        <label>Istirahat (menit)<input id="inIstirahat" type="number" inputmode="decimal" min="0.5" max="60" step="0.5" value="5"></label>
+      </div>
+      <button id="btnSimpan" class="ghost" style="width:100%">Simpan pengaturan</button>
+      <div class="note">Berlaku langsung di alat dan tersimpan walau alat dimatikan. Isi 0,5 untuk tes cepat (30 detik).</div>
+    </div>
+  </section>
+
+  <section class="card env">
+    <h2>Kondisi Lingkungan <span class="chip" id="chipLive">Offline</span></h2>
+    <div class="tiles">
+      <div class="tile"><div class="n">Suhu</div><div class="v"><span id="v-suhu">-</span><small>°C</small></div><span class="badge" id="b-suhu">-</span></div>
+      <div class="tile"><div class="n">Kelembapan</div><div class="v"><span id="v-lembap">-</span><small>%</small></div><span class="badge" id="b-lembap">-</span></div>
+      <div class="tile"><div class="n">Cahaya</div><div class="v"><span id="v-cahaya">-</span><small id="u-cahaya"></small></div><span class="badge" id="b-cahaya">N/A</span></div>
+    </div>
+  </section>
+
+  <section class="card act">
+    <h2>Aktivitas Belajar</h2>
+    <div class="actrow"><i class="dot" id="actDot"></i><div><b id="actTitle">Menunggu perangkat</b><span id="actInfo">Nyalakan alat dan pastikan terhubung ke WiFi.</span></div></div>
+    <div class="stats">
+      <div class="stat"><small>Online hari ini</small><b id="onlineHariIni">-</b></div>
+      <div class="stat"><small>Belajar hari ini</small><b id="belajarHariIni">-</b></div>
+    </div>
+    <div class="empty" style="margin-top:12px">Total belajar sesi ini: <b id="total">0</b> menit</div>
+  </section>
+
+  <section class="card pola">
+    <h2>Pola Belajar <span class="chip" id="chipPola">14 hari terakhir</span></h2>
+    <div id="polaTeks"><div class="empty">Memuat pola belajar...</div></div>
+    <div class="tabs" role="group" aria-label="Pilih sudut pandang">
+      <button class="tab" data-t="jam" aria-pressed="true">Per jam</button>
+      <button class="tab" data-t="suhu" aria-pressed="false">Suhu</button>
+      <button class="tab" data-t="cahaya" aria-pressed="false" id="tabCahaya" hidden>Cahaya</button>
+    </div>
+    <div class="chartbox"><canvas id="chartPola"></canvas></div>
+    <div class="hint" id="polaHint"></div>
+  </section>
+
+  <section class="card hist">
+    <h2>Riwayat Sesi</h2>
+    <div id="sesiList"><div class="empty">Memuat riwayat...</div></div>
+  </section>
+
+  <section class="card chartc">
+    <h2>Grafik Penggunaan <span class="chip">7 hari terakhir</span></h2>
+    <div class="chartbox"><canvas id="chart"></canvas></div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Urutan penting: file di bawah saling memakai variabel/fungsi satu sama lain, main.js harus paling akhir. -->
+<script src="js/config.js"></script>
+<script src="js/state.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/jam.js"></script>
+<script src="js/lingkungan.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/realtime.js"></script>
+<script src="js/riwayat.js"></script>
+<script src="js/grafik.js"></script>
+<script src="js/pola.js"></script>
+<script src="js/kontrol.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
