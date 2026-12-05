@@ -94,8 +94,6 @@ Semua pengaturan ada di `src/config.js`:
 | `TARGET_MENIT` | Target belajar untuk bar progres |
 | `ADA_CAHAYA` | `true` jika sensor cahaya BH1750 aktif |
 
-> **Penting:** `TOPIC_DATA` dan `TOPIC_CMD` bawaannya memakai `kel-anda`. Ganti dengan nama unik milikmu, dan samakan persis dengan kode ESP32. Broker HiveMQ bersifat publik, jadi siapa pun yang memakai topik yang sama akan terbaca datanya.
-
 Pengaturan `ADA_CAHAYA` juga ada di `public/js/config.js` untuk tampilan dasbor. Keduanya harus diset sama.
 
 ## Menyiapkan bot Telegram (opsional)
