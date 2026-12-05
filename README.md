@@ -111,8 +111,6 @@ Pengaturan `ADA_CAHAYA` juga ada di `public/js/config.js` untuk tampilan dasbor.
 
 Perintah yang tersedia: `/status`, `/today`, `/history`, `/start`, `/help`. Tanpa token, server tetap jalan dan fitur Telegram dinonaktifkan.
 
-> Jangan pernah meng-commit file `.env`. Sudah dimasukkan ke `.gitignore`.
-
 ## Format data dari alat
 
 Alat mengirim JSON ke `TOPIC_DATA`:
