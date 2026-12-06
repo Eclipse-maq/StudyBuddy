@@ -39,11 +39,6 @@ Selamat datang kembali.
 /today
 /history
 
-🎯 Kontrol
-/pause
-/resume
-/reset
-
 Atau gunakan tombol di bawah.`,
       true,
     );
