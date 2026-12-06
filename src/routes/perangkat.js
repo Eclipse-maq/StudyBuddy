@@ -26,7 +26,7 @@ module.exports = function daftarRutePerangkat(app) {
 
   app.post("/api/cmd", (req, res) => {
     const body = req.body || {};
-    if (body.cmd === "pause" || body.cmd === "resume" || body.cmd === "reset") {
+    if (body.cmd === "toggle" || body.cmd === "reset") {
       mqttClient.publish(TOPIC_CMD, body.cmd);
       return res.json({ ok: true });
     }
